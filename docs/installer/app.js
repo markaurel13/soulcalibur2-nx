@@ -241,11 +241,12 @@ async function handleXboxInput(fileList) {
             .map((b) => b.toString(16).padStart(2, "0"))
             .join("");
           const EXPECTED_USA_XBE_SHA256 = "7ce12851850ab46766f77c612b251afe7c8bd81f879e11b4836bdf766be542c6";
-          if (xbeSha !== EXPECTED_USA_XBE_SHA256) {
+          const EXPECTED_USA_RETAIL_XBE_SHA256 = "d7c2e1fc993350821e3f7e13cfd1c9d4ba6a7bf91011005bdd1f843899efb730";
+          if (xbeSha !== EXPECTED_USA_XBE_SHA256 && xbeSha !== EXPECTED_USA_RETAIL_XBE_SHA256) {
             for (const k of Object.keys(state.xbox)) state.xbox[k] = null;
             const msg =
               `This Xbox ISO's Default.xbe does not match Soulcalibur II USA (NTSC-U) Retail ` +
-              `(got SHA-256 ${xbeSha.slice(0, 12)}..., expected ${EXPECTED_USA_XBE_SHA256.slice(0, 12)}...). ` +
+              `(got SHA-256 ${xbeSha.slice(0, 12)}..., expected ${EXPECTED_USA_XBE_SHA256.slice(0, 12)}... or ${EXPECTED_USA_RETAIL_XBE_SHA256.slice(0, 12)}...). ` +
               `Patched, region-free, PAL, or JPN discs are not supported.`;
             log(msg, "error");
             showRegionPopup("Unsupported Xbox ISO", msg);
